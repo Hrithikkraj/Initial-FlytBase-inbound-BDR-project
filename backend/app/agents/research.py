@@ -1,6 +1,3 @@
-from app.schemas.research import Research
-from app.schemas.lead import Lead
-
 from app.services.search import SearchService
 from app.services.llm import LLMService
 
@@ -8,18 +5,15 @@ from app.services.llm import LLMService
 class ResearchAgent:
 
     def __init__(self):
-
         self.search = SearchService()
         self.llm = LLMService()
 
-    def run(self, lead: Lead):
+    def run(self, lead):
 
-        search_results = self.search.company_search(
-            lead["company"]
-        )
+        company = lead.get("company", "")
 
-        research_data = self.llm.summarize_research(
-            search_results
-        )
+        search_results = self.search.company_search(company)
 
-        return Research(**research_data)
+        research = self.llm.summarize_research(search_results)
+
+        return research

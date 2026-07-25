@@ -1,4 +1,5 @@
 from tavily import TavilyClient
+
 from app.core.config import TAVILY_API_KEY
 
 
@@ -9,21 +10,27 @@ class SearchService:
 
     def company_search(self, company_name: str):
 
-        query = f"""
-        {company_name}
+        prompt = f"""
+Research the company: {company_name}
 
-        Find:
-        - Company overview
-        - Recent news
-        - Leadership
-        - Operations
-        - Investments
-        - Digital transformation
-        """
+Collect information about:
+
+1. Company overview
+2. Industry
+3. Leadership team
+4. Recent news
+5. Expansion plans
+6. Investments
+7. Operations
+8. Digital transformation initiatives
+9. Automation initiatives
+10. Drone, robotics, inspection or AI adoption
+"""
 
         response = self.client.search(
-            query=query,
-            max_results=5
+            query=prompt,
+            max_results=5,
+            search_depth="advanced",
         )
 
-        return response["results"]
+        return response.get("results", [])

@@ -2,120 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FlytBase Lead Workspace</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>frontend</title>
   </head>
   <body>
-    <main class="app-shell">
-      <section class="workspace">
-        <aside class="sidebar">
-          <div class="brand">
-            <span class="brand-mark">F</span>
-            <div>
-              <p class="eyebrow">FlytBase</p>
-              <h1>Lead Workspace</h1>
-            </div>
-          </div>
-
-          <div class="status-panel">
-            <div>
-              <span class="status-dot"></span>
-              <span id="apiStatus">Ready</span>
-            </div>
-            <p>Backend endpoint</p>
-            <input id="apiUrl" type="url" value="http://127.0.0.1:8000/run" />
-          </div>
-
-          <nav class="steps" aria-label="Workflow">
-            <a href="#lead">Lead</a>
-            <a href="#qualification">Qualification</a>
-            <a href="#research">Research</a>
-            <a href="#email">Email</a>
-          </nav>
-        </aside>
-
-        <section class="main-panel">
-          <header class="topbar">
-            <div>
-              <p class="eyebrow">Enterprise sales assistant</p>
-              <h2>Turn inbound email into a qualified outreach brief</h2>
-            </div>
-            <button id="sampleBtn" class="secondary" type="button">Sample lead</button>
-          </header>
-
-          <section class="composer">
-            <label for="emailInput">Lead email</label>
-            <textarea
-              id="emailInput"
-              placeholder="Paste a prospect email here..."
-              spellcheck="true"
-            ></textarea>
-            <div class="actions">
-              <button id="runBtn" type="button">Run analysis</button>
-              <button id="clearBtn" class="ghost" type="button">Clear</button>
-            </div>
-          </section>
-
-          <section id="message" class="message" hidden></section>
-
-          <section id="results" class="results" hidden>
-            <article id="lead" class="result-section">
-              <div class="section-title">
-                <p class="eyebrow">Parsed profile</p>
-                <h3>Lead</h3>
-              </div>
-              <div id="leadGrid" class="detail-grid"></div>
-            </article>
-
-            <article id="qualification" class="result-section split">
-              <div class="section-title">
-                <p class="eyebrow">Fit signal</p>
-                <h3>Qualification</h3>
-              </div>
-              <div class="score-card">
-                <div class="score-ring">
-                  <span id="scoreValue">--</span>
-                  <small>score</small>
-                </div>
-                <div>
-                  <span id="tierBadge" class="badge">Tier --</span>
-                  <ul id="qualificationReasons"></ul>
-                </div>
-              </div>
-            </article>
-
-            <article id="research" class="result-section">
-              <div class="section-title">
-                <p class="eyebrow">Company context</p>
-                <h3>Research</h3>
-              </div>
-              <div id="researchContent" class="content-stack"></div>
-            </article>
-
-            <article class="result-section">
-              <div class="section-title">
-                <p class="eyebrow">Messaging angle</p>
-                <h3>Personalization</h3>
-              </div>
-              <div id="personalizationContent" class="content-stack"></div>
-            </article>
-
-            <article id="email" class="result-section email-output">
-              <div class="section-title">
-                <p class="eyebrow">Generated outreach</p>
-                <h3>Email</h3>
-              </div>
-              <div class="email-card">
-                <p id="emailSubject" class="subject"></p>
-                <pre id="emailBody"></pre>
-              </div>
-            </article>
-          </section>
-        </section>
-      </section>
-    </main>
-
-    <script src="app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

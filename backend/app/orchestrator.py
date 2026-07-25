@@ -8,7 +8,6 @@ from app.agents.email import EmailAgent
 class Orchestrator:
 
     def __init__(self):
-
         self.parser = LeadParserAgent()
         self.qualifier = QualificationAgent()
         self.research = ResearchAgent()
@@ -17,24 +16,33 @@ class Orchestrator:
 
     def run(self, raw_email):
 
-        lead = self.parser.parse(raw_email)
+        try:
+            lead = self.parser.parse(raw_email)
 
-        qualification = self.qualifier.qualify(lead)
+            qualification = self.qualifier.qualify(lead)
 
-        research = self.research.run(lead)
+            research = self.research.run(lead)
 
-        personalization = self.personalization.personalize(research)
+            personalization = self.personalization.personalize(research)
 
-        email = self.email.generate_email(
-            lead,
-            research,
-            personalization
-        )
+            email = self.email.generate_email(
+                lead,
+                research,
+                personalization,
+            )
 
-        return {
-            "lead": lead,
-            "qualification": qualification,
-            "research": research,
-            "personalization": personalization,
-            "email": email
-        }
+            return {
+                "success": True,
+                "lead": lead,
+                "qualification": qualification,
+                "research": research,
+                "personalization": personalization,
+                "email": email,
+            }
+
+        except Exception as e:
+
+            return {
+                "success": False,
+                "error": str(e),
+            }

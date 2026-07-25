@@ -1,16 +1,16 @@
 from pydantic import BaseModel
 from typing import Dict, List
 
+from app.schemas.lead import Lead
+from app.schemas.qualification import Qualification
+
 
 class WorkflowContext(BaseModel):
     raw_email: str
 
-    from app.schemas.lead import Lead
-
     lead: Lead | None = None
-    from app.schemas.qualification import Qualification
-
     qualification: Qualification | None = None
+
     research: Dict = {}
     strategy: Dict = {}
     emails: List = []

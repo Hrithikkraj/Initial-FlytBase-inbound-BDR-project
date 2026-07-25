@@ -1,7 +1,6 @@
 class LeadParserAgent:
 
     def parse(self, email):
-
         return {
             "name": "Rodrigo Castillo",
             "company": "SQM",

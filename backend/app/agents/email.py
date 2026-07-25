@@ -9,35 +9,34 @@ class EmailAgent:
     def generate_email(self, lead, research, personalization):
 
         prompt = f"""
-You are an Enterprise BDR at FlytBase.
+You are a Senior Enterprise BDR at FlytBase.
 
-Write a short cold email.
+Write a highly personalized cold email.
 
-Lead:
-
+Lead Information:
 {lead}
 
-Research:
-
+Company Research:
 {research}
 
-Personalization:
-
+Personalization Strategy:
 {personalization}
 
-Rules:
+Requirements:
+- Return ONLY valid JSON.
+- No markdown.
+- No explanation.
+- Subject under 10 words.
+- Email under 150 words.
+- Mention exactly one business challenge.
+- Explain how FlytBase helps.
+- End with a clear CTA asking for a 15-minute meeting.
 
-- Subject line
-- Under 150 words
-- Mention ONE relevant business challenge
-- Explain how FlytBase helps
-- End with a meeting request
-
-Return JSON:
+Return this exact JSON format:
 
 {{
-    "subject":"",
-    "email":""
+    "subject": "",
+    "email": ""
 }}
 """
 

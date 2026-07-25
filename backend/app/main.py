@@ -1,8 +1,7 @@
+print("******** USING MY MAIN.PY ********")
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-from fastapi.encoders import jsonable_encoder
-import traceback
+from fastapi.responses import RedirectResponse
 
 from app.orchestrator import Orchestrator
 from app.schemas.request import RunRequest
@@ -17,20 +16,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Instantiate lazily to avoid crashing the app at import time
-orchestrator = None
+orchestrator = Orchestrator()
+
+
+@app.on_event("startup")
+async def startup():
+    print("\nAPI Docs: http://127.0.0.1:8000/docs\n")
+
+
+@app.get("/")
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.post("/run")
 def run(request: RunRequest):
-    global orchestrator
-    try:
-        if orchestrator is None:
-            orchestrator = Orchestrator()
+    return orchestrator.run(request.email)
 
-        result = orchestrator.run(request.email)
-        return JSONResponse(content=jsonable_encoder(result))
-
-    except Exception as e:
-        tb = traceback.format_exc()
-        return JSONResponse(status_code=500, content={"error": str(e), "traceback": tb})
+print("Registered Routes:")
+for route in app.routes:
+    print(route.path)
