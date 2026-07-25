@@ -1,4 +1,6 @@
 ﻿# Inbound BDR Hiring Hackathon
+# miro link for ideations:
+-"https://miro.com/app/board/uXjVH4S6wac=/?moveToWidget=3458764679122504294&cot=10"
 
 ## What I Built
 
