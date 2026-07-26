@@ -66,11 +66,27 @@ The backend expects API keys in `backend/.env`:
 
 These keys power the research, personalization, and email generation steps.
 
+For a live deployment, set the frontend API host with `VITE_API_URL` in a local `frontend/.env` file. Example:
+
+```bash
+VITE_API_URL=https://your-backend-host.example.com
+```
+
 ## Notes
 
 - The frontend is built with React + Vite and uses Axios to call the backend.
 - The UI was styled to present structured AI output in a clean, visual format rather than raw JSON.
 - `Submission.md` contains the longer hackathon write-up draft for final submission packaging.
+
+## Live link setup
+
+To publish the project:
+
+1. Deploy the FastAPI backend to a public host.
+2. Add `GEMINI_API_KEY` and `TAVILY_API_KEY` to that host's environment settings.
+3. Deploy the frontend to a static host.
+4. Set `VITE_API_URL` in the frontend host to the backend URL.
+5. Rebuild the frontend so it points to the live API instead of localhost.
 
 ## Getting started
 

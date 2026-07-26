@@ -4,14 +4,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 
 from app.orchestrator import Orchestrator
+from app.core.config import FRONTEND_ORIGIN
 from app.schemas.request import RunRequest
 
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[FRONTEND_ORIGIN],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -26,7 +27,12 @@ async def startup():
 
 @app.get("/")
 def root():
-    return RedirectResponse(url="/docs")
+    return {"status": "ok"}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 @app.post("/run")
